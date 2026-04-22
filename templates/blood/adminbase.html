@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+
+    <style>
+    body{
+        background-color: #f3f5f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar{
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 10px 20px;
+    }
+
+    .navbar-brand{
+        color: #81171B !important;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .wrapper{
+        display: flex;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar{
+        width: 220px;
+        height: 100vh;
+        background: #81171B;
+        position: fixed;
+        padding-top: 30px;
+    }
+
+    .sidebar ul{
+        padding-left: 0;
+        list-style: none; /* ✅ remove dots */
+    }
+
+    .sidebar ul li{
+        padding: 12px 25px;
+        transition: 0.3s;
+    }
+
+    .sidebar ul li a{
+        color: #f1f1f1;
+        text-decoration: none;
+        display: block;
+        font-size: 15px;
+    }
+
+    /* ✅ Smooth hover (NO LINE) */
+    .sidebar ul li:hover{
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+        margin: 0 10px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main_content{
+        margin-left: 220px;
+        width: 100%;
+        padding: 20px;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-md fixed-top">
+  <a href="/" class="navbar-brand">
+    <i class="fas fa-heartbeat"></i> Blood Vault
+  </a>
+
+  <div class="ml-auto">
+    <form action="/logout" method="POST" style="display:inline;">
+      {% csrf_token %}
+      <button style="background:none; border:none; color:#81171b; font-weight:500;">
+        Logout <i class="fas fa-power-off"></i>
+      </button>
+    </form>
+  </div>
+</nav>
+br
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/admin-donor">Donor</a></li>
+      <li><a href="/admin-patient">Patient</a></li>
+      <li><a href="/admin-donation">Donations</a></li>
+      <li><a href="/admin-request">Blood Requests</a></li>
+      <li><a href="/admin-request-history">Request History</a></li>
+      <li><a href="/admin-blood">Blood Stock</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main_content">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+</div>
+
+</body>
+</html>

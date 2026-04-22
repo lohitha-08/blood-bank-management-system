@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PATIENT</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+
+    <style>
+    .row{ padding:5px; }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Josefin Sans', sans-serif;
+    }
+
+    body{ background-color:#f3f5f9; }
+
+    .wrapper{ display:flex; }
+
+    /* ✅ SIDEBAR FIX (no overlap + no line) */
+    .sidebar{
+      width:200px;
+      height:100vh;
+      background:#81171B;
+      padding-top:20px;
+      position:fixed;
+      top:60px; /* 🔥 FIX */
+    }
+
+    .sidebar ul{
+      list-style:none; /* 🔥 remove dots */
+      padding-left:0;
+    }
+
+    .sidebar ul li{
+      padding:15px 20px;
+      border:none; /* 🔥 remove line */
+      transition:0.3s;
+    }
+
+    .sidebar ul li a{
+      color:#dedede;
+      display:block;
+      text-decoration:none;
+    }
+
+    /* ✅ smooth hover */
+    .sidebar ul li:hover{
+      background:#8d5252;
+      border-radius:6px;
+      margin:0 10px;
+    }
+
+    .sidebar ul li:hover a{
+      color:#fff;
+    }
+
+    /* ✅ CONTENT FIX */
+    .main_content{
+      margin-left:200px;
+      width:100%;
+      padding:80px 20px 20px; /* 🔥 spacing fix */
+    }
+
+    .fa-sign-out-alt{
+      color:white;
+      font-size:2ex;
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR (UNCHANGED) -->
+<nav style="background-color:#ffffff;" class="navbar navbar-expand-md navbar-dark fixed-top">
+  <a href="/" class="navbar-brand" style="color:#81171b; font-weight:700;">
+    <i class="fas fa-heartbeat"></i>&nbsp; Blood Vault
+  </a>
+
+  <div class="navbar-collapse collapse w-100 order-3 dual-collapse2">
+    <ul class="navbar-nav ml-auto">
+
+      <!-- ✅ LOGOUT SAME -->
+      <li class="nav-item">
+        <form action="/logout" method="POST" style="display:inline;">
+          {% csrf_token %}
+          <button class="nav-link"
+                  style="color:#81171b; background:none; border:none; cursor:pointer;">
+            Logout &nbsp; <i class="fa fa-power-off"></i>
+          </button>
+        </form>
+      </li>
+
+    </ul>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="/patient/make-request/"><i class="fas fa-user-plus"></i> Make Request</a></li>
+      <li><a href="/patient/my-request/"><i class="fas fa-history"></i> Request History</a></li>
+    </ul>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="main_content">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends 'blood/adminbase.html' %}
+{% block content %}
+{% load widget_tweaks %}
+{% load static %}
+
+<div class="container mt-5">
+
+    <!-- Heading -->
+    <h3 class="text-center mb-4" style="color:#81171B; font-weight:600;">
+        Edit Patient Details
+    </h3>
+
+    <!-- Card -->
+    <div class="card shadow-sm p-4">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row">
+
+                <!-- First Name -->
+                <div class="col-md-6 mb-3">
+                    <label>First Name</label>
+                    {% render_field userForm.first_name class="form-control" %}
+                </div>
+
+                <!-- Last Name -->
+                <div class="col-md-6 mb-3">
+                    <label>Last Name</label>
+                    {% render_field userForm.last_name class="form-control" %}
+                </div>
+
+                <!-- Username -->
+                <div class="col-md-6 mb-3">
+                    <label>Username</label>
+                    {% render_field userForm.username class="form-control" %}
+                </div>
+
+                <!-- Password -->
+                <div class="col-md-6 mb-3">
+                    <label>Password</label>
+                    {% render_field userForm.password class="form-control" %}
+                </div>
+
+                <!-- Age -->
+                <div class="col-md-6 mb-3">
+                    <label>Age</label>
+                    {% render_field patientForm.age class="form-control" %}
+                </div>
+
+                <!-- Blood Group -->
+                <div class="col-md-6 mb-3">
+                    <label>Blood Group</label>
+                    {% render_field patientForm.bloodgroup class="form-control" %}
+                </div>
+
+                <!-- Disease -->
+                <div class="col-md-6 mb-3">
+                    <label>Disease</label>
+                    {% render_field patientForm.disease class="form-control" %}
+                </div>
+
+                <!-- Doctor -->
+                <div class="col-md-6 mb-3">
+                    <label>Doctor</label>
+                    {% render_field patientForm.doctorname class="form-control" %}
+                </div>
+
+                <!-- Address -->
+                <div class="col-md-12 mb-3">
+                    <label>Address</label>
+                    {% render_field patientForm.address class="form-control" %}
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-6 mb-3">
+                    <label>Contact</label>
+                    {% render_field patientForm.mobile class="form-control" %}
+                </div>
+
+                <!-- Profile Pic -->
+                <div class="col-md-6 mb-3">
+                    <label>Profile Picture</label>
+                    {% render_field patientForm.profile_pic class="form-control-file" %}
+                </div>
+
+            </div>
+
+            <!-- Button -->
+            <div class="text-center mt-3">
+                <button class="btn btn-danger px-4">
+                    Update
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock content %}
