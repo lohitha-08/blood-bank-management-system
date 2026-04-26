@@ -110,7 +110,7 @@ Django==4.2
 
 ## Demo
 
-https://github.com/user-attachments/assets/0fa26270-cec2-427f-9f63-b3d93aea91dc
+https://github.com/user-attachments/assets/bdc7b891-cfc5-4a1e-9907-8447f23f6f04
 
 ## 🛠️Technologies Used
 
